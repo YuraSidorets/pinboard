@@ -1,0 +1,286 @@
+/*
+ * Notes and fasteners (agent 02). All sizes are world px: the viewport scales
+ * the layers. Light comes from the top left, so shadows fall down and right.
+ * Material effects are CSS only: no textures, no canvas, no animation loop.
+ */
+
+.pb-notes-layer,
+.pb-fasteners-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- cards */
+
+.pb-note {
+  --pb-paper: #fff4d6;
+  --pb-ink: #292724;
+  --pb-ring: var(--selection-ring, #1a73e8);
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px 14px;
+  color: var(--pb-ink);
+  background-color: var(--pb-paper);
+  background-image:
+    radial-gradient(120% 90% at 18% 8%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 60%),
+    linear-gradient(170deg, rgba(255, 255, 255, 0) 55%, rgba(60, 40, 20, 0.05));
+  border-radius: 1.5px;
+  box-shadow:
+    inset 0 0 0 0.6px rgba(60, 45, 25, 0.16),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.45),
+    1px 1.5px 1.5px rgba(30, 20, 10, 0.2),
+    3px 5px 9px rgba(30, 20, 10, 0.18);
+  font-family: var(--font-note, system-ui, sans-serif);
+  font-size: 15px;
+  line-height: 1.4;
+  overflow: hidden;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+
+.pb-notes-layer[data-tool='select'] .pb-note {
+  cursor: grab;
+}
+
+.pb-notes-layer[data-tool='connect'] .pb-note {
+  cursor: crosshair;
+}
+
+.pb-notes-layer .pb-note.is-dragging {
+  cursor: grabbing;
+  box-shadow:
+    inset 0 0 0 0.6px rgba(60, 45, 25, 0.16),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.45),
+    2px 3px 3px rgba(30, 20, 10, 0.2),
+    6px 10px 16px rgba(30, 20, 10, 0.2);
+}
+
+.pb-note.is-editing {
+  cursor: auto;
+}
+
+/* Selection and focus rings: UI emphasis, kept visually distinct from shadows. */
+.pb-note.is-selected,
+.pb-note:focus-visible {
+  outline: calc(2px * var(--pb-inv-zoom, 1)) solid var(--pb-ring);
+  outline-offset: calc(3px * var(--pb-inv-zoom, 1));
+}
+
+.pb-note:focus-visible:not(.is-selected) {
+  outline-style: dashed;
+}
+
+.pb-note.is-connect-source {
+  outline: calc(2.5px * var(--pb-inv-zoom, 1)) solid #e3a21a;
+  outline-offset: calc(4px * var(--pb-inv-zoom, 1));
+}
+
+.pb-note__text {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Sticky note: adhesive strip and lifted lower edge. */
+.pb-note--sticky {
+  padding-top: 26px;
+  border-radius: 0 0 2px 2px;
+  font-family: var(--font-hand, var(--font-note, system-ui, sans-serif));
+  font-size: 16px;
+  background-image:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.045) 0, rgba(0, 0, 0, 0.045) 18%, rgba(0, 0, 0, 0) 18.5%),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 45%, rgba(70, 50, 0, 0.07) 100%);
+  box-shadow:
+    inset 0 0 0 0.5px rgba(70, 55, 0, 0.12),
+    1px 1px 1px rgba(30, 20, 10, 0.18),
+    2px 9px 8px -5px rgba(30, 20, 10, 0.38),
+    3px 4px 10px rgba(30, 20, 10, 0.12);
+}
+
+/* Index card: faint blue rules under a red header line. */
+.pb-note--index {
+  padding: 30px 14px 8px 18px;
+  line-height: 24px;
+  background-image:
+    linear-gradient(to bottom, transparent 29px, rgba(196, 66, 66, 0.5) 29px, rgba(196, 66, 66, 0.5) 30px, transparent 30px),
+    linear-gradient(to bottom, transparent 23px, rgba(70, 110, 170, 0.24) 23px, rgba(70, 110, 170, 0.24) 24px),
+    linear-gradient(170deg, rgba(255, 255, 255, 0) 55%, rgba(60, 40, 20, 0.05));
+  background-size: 100% 100%, 100% 24px, 100% 100%;
+  background-position: 0 0, 0 6px, 0 0;
+  background-repeat: no-repeat, repeat-y, no-repeat;
+}
+
+/* Photo cards: paper border, contained image, caption strip. */
+.pb-note--image {
+  padding: 10px 10px 0;
+}
+
+.pb-note--photo {
+  border-radius: 1px;
+  background-image:
+    radial-gradient(130% 90% at 15% 5%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 60%),
+    linear-gradient(175deg, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.04));
+}
+
+.pb-note--image.pb-note--index {
+  padding-top: 36px;
+}
+
+.pb-note__frame {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: rgba(30, 28, 25, 0.08);
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.18), inset 1px 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.pb-note__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.pb-note__missing {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.pb-note__caption {
+  flex: 0 0 auto;
+  height: 40px;
+  padding: 6px 2px 4px;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Editor fills the same box as the text it replaces: geometry is fixed. */
+.pb-note__editor {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 2px;
+  margin: 0;
+  padding: 2px 4px;
+  resize: none;
+  overflow: auto;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  background: rgba(255, 255, 255, 0.55);
+  outline: calc(1.5px * var(--pb-inv-zoom, 1)) solid var(--pb-ring);
+  user-select: text;
+  -webkit-user-select: text;
+  touch-action: auto;
+  cursor: text;
+}
+
+/* ------------------------------------------------------------ fasteners */
+
+.pb-fastener {
+  --pb-fastener: #b72e36;
+  --pb-hit: 32px;
+  position: absolute;
+  width: var(--pb-hit);
+  height: var(--pb-hit);
+  margin: calc(var(--pb-hit) / -2) 0 0 calc(var(--pb-hit) / -2);
+  border-radius: 50%;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.pb-fastener--magnet {
+  --pb-hit: 36px;
+}
+
+.pb-fasteners-layer[data-tool='select'] .pb-fastener {
+  cursor: grab;
+}
+
+.pb-fasteners-layer[data-tool='connect'] .pb-fastener {
+  cursor: crosshair;
+}
+
+.pb-fasteners-layer .pb-fastener.is-dragging {
+  cursor: grabbing;
+}
+
+.pb-fastener__body,
+.pb-fastener__shadow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Pushpin: 14 px cap with radial highlight, darker rim, short cast shadow. */
+.pb-fastener--pin .pb-fastener__body {
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  background:
+    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.85) 0, rgba(255, 255, 255, 0.35) 18%, rgba(255, 255, 255, 0) 42%),
+    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.38) 100%),
+    var(--pb-fastener);
+  box-shadow:
+    inset -1px -1.5px 1.5px rgba(0, 0, 0, 0.3),
+    0 0 0 0.5px rgba(0, 0, 0, 0.35);
+}
+
+.pb-fastener--pin .pb-fastener__shadow {
+  width: 14px;
+  height: 10px;
+  margin: -2px 0 0 -3px;
+  background: radial-gradient(ellipse at 40% 40%, rgba(20, 12, 5, 0.45), rgba(20, 12, 5, 0) 70%);
+  transform: rotate(35deg);
+}
+
+/* Magnet: 22 px disk, beveled rim, broad low shadow. */
+.pb-fastener--magnet .pb-fastener__body {
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  background:
+    radial-gradient(circle at 36% 32%, rgba(255, 255, 255, 0.45) 0, rgba(255, 255, 255, 0) 38%),
+    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 66%, rgba(0, 0, 0, 0.12) 74%, rgba(255, 255, 255, 0.22) 80%, rgba(0, 0, 0, 0.3) 100%),
+    var(--pb-fastener);
+  box-shadow:
+    inset 1px 1px 1px rgba(255, 255, 255, 0.35),
+    inset -1px -1px 1.5px rgba(0, 0, 0, 0.3),
+    0 0 0 0.5px rgba(0, 0, 0, 0.3);
+}
+
+.pb-fastener--magnet .pb-fastener__shadow {
+  width: 26px;
+  height: 26px;
+  margin: -11px 0 0 -11px;
+  background: radial-gradient(circle, rgba(20, 20, 25, 0.32) 0, rgba(20, 20, 25, 0.12) 50%, rgba(20, 20, 25, 0) 72%);
+}
+
+.pb-fastener.is-connect-source .pb-fastener__body {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px #e3a21a;
+}

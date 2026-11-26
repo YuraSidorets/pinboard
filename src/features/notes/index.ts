@@ -1,1 +1,2 @@
-export { NotesLayer, FastenersLayer } from './NotesLayer';
+export { NotesLayer } from './NotesLayer';
+export { FastenersLayer } from './FastenersLayer';
