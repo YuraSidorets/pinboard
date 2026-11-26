@@ -1,0 +1,51 @@
+/* Yarn layer. Strings keep their persisted color; selection only adds a halo. */
+.pb-strings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pb-strings path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pb-string__shadow,
+.pb-string-draft__shadow {
+  stroke: rgba(20, 12, 4, 0.26);
+}
+
+.pb-string__halo {
+  stroke: var(--selection-ring, #1a73e8);
+  stroke-opacity: 0;
+}
+
+.pb-string:hover .pb-string__halo {
+  stroke-opacity: 0.18;
+}
+
+.pb-string[data-selected='true'] .pb-string__halo {
+  stroke-opacity: 0.45;
+}
+
+.pb-string__highlight {
+  stroke: rgba(255, 255, 255, 0.22);
+}
+
+.pb-string__hit {
+  stroke: transparent;
+  cursor: pointer;
+}
+
+.pb-string-draft__core {
+  stroke-dasharray: 6 4;
+  stroke-opacity: 0.85;
+}
+
+.pb-string-draft__end {
+  fill-opacity: 0.85;
+}
