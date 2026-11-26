@@ -88,7 +88,11 @@ export interface UIState {
   selection: Selection;
   connectFromId: NoteId | null;
   pointerWorld: Vec2 | null;
-  dragPreview: { noteId: NoteId; x: number; y: number } | null;
+  /**
+   * Transient move or resize preview. A move sets x/y only. A direct resize
+   * also sets width/height (approved P1 extension, see docs/06-foundation-notes.md).
+   */
+  dragPreview: { noteId: NoteId; x: number; y: number; width?: number; height?: number } | null;
   editingNoteId: NoteId | null;
 }
 

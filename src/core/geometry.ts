@@ -70,11 +70,18 @@ export function zoomAtClient(camera: Camera, point: Vec2, rect: Rect, zoom: numb
   };
 }
 
-/** Overlay transient drag position. Returns the original reference when unaffected. */
+/**
+ * Overlay the transient drag position and, for a resize preview, the size.
+ * Returns the original reference when unaffected.
+ */
 export function getEffectiveNote(note: Note, preview: UIState['dragPreview']): Note {
   if (!preview || preview.noteId !== note.id) return note;
-  if (preview.x === note.x && preview.y === note.y) return note;
-  return { ...note, x: preview.x, y: preview.y };
+  const width = preview.width ?? note.width;
+  const height = preview.height ?? note.height;
+  if (preview.x === note.x && preview.y === note.y && width === note.width && height === note.height) {
+    return note;
+  }
+  return { ...note, x: preview.x, y: preview.y, width, height };
 }
 
 /** Fastener world position. Invariant under rotation because notes rotate around it. */

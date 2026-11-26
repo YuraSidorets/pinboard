@@ -61,6 +61,7 @@ export function makeInitialUI(camera: Camera = DEFAULT_CAMERA): UIState {
 }
 
 const clampCoord = (v: number) => clamp(v, -LIMITS.coordinate, LIMITS.coordinate);
+const clampDimension = (v: number) => clamp(v, LIMITS.minDimension, LIMITS.maxDimension);
 
 function pairKey(a: string, b: string): string {
   return a < b ? `${a}\u0000${b}` : `${b}\u0000${a}`;
@@ -295,12 +296,19 @@ export function createBoardStore(initial?: { document?: BoardDocument; camera?: 
         }
         if (!findNote(preview.noteId)) return;
         if (!isFiniteNumber(preview.x) || !isFiniteNumber(preview.y)) return;
-        set({
-          ui: {
-            ...ui,
-            dragPreview: { noteId: preview.noteId, x: clampCoord(preview.x), y: clampCoord(preview.y) },
-          },
-        });
+        const next: NonNullable<UIState['dragPreview']> = {
+          noteId: preview.noteId,
+          x: clampCoord(preview.x),
+          y: clampCoord(preview.y),
+        };
+        // Optional resize preview: clamp the size into the allowed range.
+        for (const k of ['width', 'height'] as const) {
+          const v = preview[k];
+          if (v === undefined) continue;
+          if (!isFiniteNumber(v)) return;
+          next[k] = clampDimension(v);
+        }
+        set({ ui: { ...ui, dragPreview: next } });
       },
 
       commitDrag() {
@@ -312,7 +320,10 @@ export function createBoardStore(initial?: { document?: BoardDocument; camera?: 
           set({ ui: { ...ui, dragPreview: null } });
           return fail('The card no longer exists.');
         }
-        const patched = applyNotePatch(note, { x: preview.x, y: preview.y });
+        const patch: NotePatch = { x: preview.x, y: preview.y };
+        if (preview.width !== undefined) patch.width = preview.width;
+        if (preview.height !== undefined) patch.height = preview.height;
+        const patched = applyNotePatch(note, patch);
         if (!patched.ok) {
           set({ ui: { ...ui, dragPreview: null } });
           return patched;

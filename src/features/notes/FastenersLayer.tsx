@@ -15,6 +15,7 @@ import {
   useBoardStore,
 } from '@/core';
 import type { NoteId } from '@/core';
+import { ResizeHandles } from './ResizeHandles';
 import { useNoteGesture } from './useNoteGesture';
 import './notes.css';
 
@@ -25,10 +26,17 @@ export function FastenersLayer() {
   const selection = useBoardStore((s) => s.ui.selection);
   const connectFromId = useBoardStore((s) => s.ui.connectFromId);
   const tool = useBoardStore((s) => s.ui.tool);
+  const editingNoteId = useBoardStore((s) => s.ui.editingNoteId);
   const selectedId = selection?.kind === 'note' ? selection.id : null;
+  // Resize handles: selected card, select mode, not while its text is edited.
+  const resizable =
+    tool === 'select' && selectedId !== null && selectedId !== editingNoteId
+      ? notes.find((n) => n.id === selectedId)
+      : undefined;
 
   return (
     <div className="pb-fasteners-layer" data-testid="fasteners-layer" data-tool={tool}>
+      {resizable && <ResizeHandles key={resizable.id} note={getEffectiveNote(resizable, preview)} />}
       {notes.map((note) => {
         const pin = getPinWorld(getEffectiveNote(note, preview));
         return (
