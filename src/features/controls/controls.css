@@ -19,10 +19,30 @@
 .ctl-panel,
 .ctl-empty,
 .ctl-menu {
+  /* Elevation from layered shadows (with a hairline ring), not a border. */
   background: var(--chrome-bg);
-  border: 1px solid var(--chrome-border);
+  border: 0;
   border-radius: var(--chrome-radius);
-  box-shadow: var(--chrome-shadow);
+  box-shadow: var(--chrome-elevation);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  backdrop-filter: saturate(1.4) blur(10px);
+}
+
+/* Short, interruptible state transitions on exact properties only. */
+.ctl-icon-button,
+.ctl-text-button,
+.ctl-button,
+.ctl-menu__item,
+.ctl-segmented__option {
+  transition-property: background-color, color, box-shadow, scale;
+  transition-duration: 120ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+.ctl-icon-button:active:not(:disabled),
+.ctl-text-button:active:not(:disabled),
+.ctl-button:active:not(:disabled),
+.ctl-segmented__option:active {
+  scale: 0.96;
 }
 
 /* ---- buttons ------------------------------------------------------------ */
@@ -32,9 +52,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 36px;
-  height: 36px;
-  padding: 0 8px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
   border: 1px solid transparent;
   border-radius: var(--chrome-radius-small);
   background: transparent;
@@ -42,8 +62,12 @@
   cursor: pointer;
 }
 .ctl-icon-button {
-  width: 36px;
+  width: 40px;
   padding: 0;
+}
+.ctl-icon-button .ctl-icon {
+  width: 20px;
+  height: 20px;
 }
 .ctl-text-button {
   font-size: 13px;
@@ -61,15 +85,16 @@
 }
 /* Active tool: filled background, border and an underline bar (not color alone). */
 .ctl-icon-button[aria-pressed='true'] {
-  background: var(--chrome-active);
-  border-color: rgba(0, 0, 0, 0.28);
+  background: var(--chrome-accent-soft);
+  border-color: rgba(47, 93, 138, 0.35);
+  color: var(--chrome-accent);
 }
 .ctl-icon-button[aria-pressed='true']::after {
   content: '';
   position: absolute;
-  left: 9px;
-  right: 9px;
-  bottom: 3px;
+  left: 12px;
+  right: 12px;
+  bottom: 4px;
   height: 2px;
   border-radius: 1px;
   background: currentColor;
@@ -90,15 +115,25 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 32px;
+  min-height: 34px;
   padding: 4px 12px;
-  border: 1px solid var(--chrome-border);
+  border: 0;
   border-radius: var(--chrome-radius-small);
-  background: var(--chrome-bg-solid);
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 1px 1px rgba(0, 0, 0, 0.06);
+  font-weight: 500;
   cursor: pointer;
 }
 .ctl-button:hover {
-  background: #f0efeb;
+  background: #f6f5f1;
+}
+.ctl-button--primary {
+  background: var(--chrome-accent);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+.ctl-button--primary:hover {
+  background: #284f76;
 }
 .ctl-button .ctl-icon {
   width: 16px;
@@ -106,7 +141,7 @@
 }
 .ctl-button--danger {
   color: var(--chrome-danger);
-  border-color: rgba(163, 38, 48, 0.35);
+  box-shadow: 0 0 0 1px rgba(163, 38, 48, 0.35);
 }
 .ctl-button--danger:hover {
   background: #fbeeee;
@@ -157,8 +192,17 @@
   min-width: 220px;
   padding: 4px;
   background: var(--chrome-bg-solid);
+  /* Infrequent entrance: small offset fade, ease-out. */
+  animation: ctl-pop-in 140ms cubic-bezier(0.2, 0, 0, 1);
+}
+@keyframes ctl-pop-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
 }
 .ctl-menu__item {
+  min-height: 36px;
   padding: 8px 10px;
   border: 0;
   border-radius: var(--chrome-radius-small);
@@ -204,7 +248,7 @@
 }
 .ctl-hint-bubble {
   position: absolute;
-  top: 64px;
+  top: 70px;
   left: 50%;
   transform: translateX(-50%);
   padding: 5px 12px;
@@ -224,7 +268,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 36px;
+  min-height: 48px;
   max-width: calc(100% - 260px);
   padding: 2px 6px 2px 12px;
   font-size: 13px;
@@ -272,10 +316,11 @@
   display: flex;
   align-items: center;
   gap: 2px;
-  padding: 2px 4px;
+  padding: 4px;
 }
 .ctl-zoom-value {
-  min-width: 48px;
+  min-width: 52px;
+  color: var(--chrome-fg-muted);
   text-align: center;
   font-size: 13px;
   font-variant-numeric: tabular-nums;
@@ -287,18 +332,22 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  max-width: min(380px, calc(100% - 32px));
-  padding: 16px 20px;
+  max-width: min(400px, calc(100% - 32px));
+  padding: 22px 26px 20px;
+  border-radius: 14px;
   text-align: center;
 }
 .ctl-empty__title {
-  margin: 0 0 4px;
-  font-size: 16px;
-  font-weight: 600;
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 .ctl-empty__text {
   margin: 0;
   color: var(--chrome-fg-muted);
+  text-wrap: pretty;
 }
 .ctl-empty__actions {
   display: flex;
@@ -311,7 +360,7 @@
 /* ---- inspector and settings panel -------------------------------------- */
 .ctl-panel {
   position: absolute;
-  top: 64px;
+  top: 70px;
   right: 12px;
   display: flex;
   flex-direction: column;
@@ -325,18 +374,20 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 6px 6px 6px 14px;
+  padding: 4px 4px 4px 16px;
   border-bottom: 1px solid var(--chrome-border);
 }
 .ctl-panel__title {
   margin: 0;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 650;
+  text-wrap: balance;
 }
 .ctl-panel__body {
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 4px 14px 14px;
+  padding: 4px 16px 16px;
+  scrollbar-width: thin;
 }
 .ctl-panel__actions {
   display: flex;
@@ -346,17 +397,20 @@
 }
 .ctl-section {
   margin: 0;
-  padding: 10px 0 4px;
+  padding: 12px 0 6px;
   border: 0;
   border-bottom: 1px solid var(--chrome-border);
   min-width: 0;
 }
+.ctl-section:last-of-type {
+  border-bottom: 0;
+}
 .ctl-section__title {
   padding: 0;
-  margin-bottom: 4px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--chrome-fg-muted);
 }
@@ -392,16 +446,22 @@
   color: var(--chrome-danger);
 }
 .ctl-input {
-  height: 30px;
-  padding: 4px 8px;
-  border: 1px solid var(--chrome-border);
+  height: 32px;
+  padding: 4px 9px;
+  border: 1px solid rgba(0, 0, 0, 0.16);
   border-radius: var(--chrome-radius-small);
   background: #fff;
   min-width: 0;
+  transition-property: border-color, box-shadow;
+  transition-duration: 120ms;
+}
+.ctl-input:hover {
+  border-color: rgba(0, 0, 0, 0.28);
 }
 .ctl-input:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 0;
+  outline: 0;
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.22);
 }
 .ctl-input[aria-invalid='true'] {
   border-color: var(--chrome-danger);
@@ -419,8 +479,8 @@
 }
 .ctl-color__picker {
   flex: none;
-  width: 38px;
-  height: 30px;
+  width: 40px;
+  height: 32px;
   padding: 2px;
   border: 1px solid var(--chrome-border);
   border-radius: var(--chrome-radius-small);
@@ -441,8 +501,8 @@
   gap: 2px;
   margin-bottom: 10px;
   padding: 2px;
-  border: 1px solid var(--chrome-border);
   border-radius: var(--chrome-radius-small);
+  background: rgba(0, 0, 0, 0.05);
 }
 .ctl-segmented__option {
   flex: 1;
@@ -454,9 +514,8 @@
 }
 .ctl-segmented__option[aria-pressed='true'] {
   background: #fff;
-  border-color: rgba(0, 0, 0, 0.25);
   font-weight: 600;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.14);
 }
 
 /* ---- confirmation dialog ------------------------------------------------ */
@@ -472,18 +531,22 @@
 }
 .ctl-dialog {
   max-width: 420px;
-  padding: 18px 20px;
-  border-radius: var(--chrome-radius);
+  padding: 20px 22px 18px;
+  border-radius: 14px;
   background: var(--chrome-bg-solid);
-  box-shadow: var(--chrome-shadow);
+  box-shadow: var(--chrome-elevation-high);
+  animation: ctl-pop-in 160ms cubic-bezier(0.2, 0, 0, 1);
 }
 .ctl-dialog__title {
   margin: 0 0 8px;
   font-size: 16px;
+  font-weight: 650;
+  text-wrap: balance;
 }
 .ctl-dialog__message {
   margin: 0;
   color: var(--chrome-fg-muted);
+  text-wrap: pretty;
 }
 .ctl-dialog__actions {
   display: flex;

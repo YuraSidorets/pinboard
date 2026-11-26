@@ -30,6 +30,7 @@
 .app-gate__title {
   margin: 0 0 8px;
   font-size: 17px;
+  text-wrap: balance;
 }
 .app-gate__message {
   margin: 0;
@@ -59,11 +60,19 @@
   gap: 10px;
   max-width: 480px;
   padding: 8px 8px 8px 14px;
-  border-radius: var(--chrome-radius-small);
+  border-radius: 10px;
   background: #2a2926;
   color: #f7f6f2;
-  box-shadow: var(--chrome-shadow);
+  box-shadow: var(--chrome-elevation-high);
   pointer-events: auto;
+  text-wrap: pretty;
+  animation: toast-in 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
 }
 .toast--error {
   background: #7d1f27;
@@ -75,7 +84,13 @@
   font-size: 18px;
   line-height: 1;
   cursor: pointer;
+  min-width: 28px;
+  min-height: 28px;
   padding: 2px 6px;
+  border-radius: 6px;
+}
+.toast__close:hover {
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .dev-stub-label {

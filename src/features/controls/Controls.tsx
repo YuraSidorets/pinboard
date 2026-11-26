@@ -372,7 +372,7 @@ export function Controls(props: ControlsProps) {
             Add a text card (N) or a photo from the toolbar, or load the demo board.
           </p>
           <div className="ctl-empty__actions">
-            <button type="button" className="ctl-button" onClick={addText}>
+            <button type="button" className="ctl-button ctl-button--primary" onClick={addText}>
               Add your first card
             </button>
             <button type="button" className="ctl-button" onClick={loadDemo}>
