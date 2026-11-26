@@ -96,12 +96,26 @@ The browser tests write screenshots and timings to `evidence/`. Git ignores that
 
 ## Deploy to GitHub Pages
 
-The build uses a relative base path. Thus the same `dist/` folder works at the site root and at a repository subpath such as `https://<user>.github.io/pinboard/`.
+The workflow in `.github/workflows/deploy.yml` builds the app and publishes it to GitHub Pages. It runs `npm ci`, `npm run check`, `npm run test` and `npm run build`, then deploys `dist/`. It runs on each push to `main`, and you can also start it by hand from the Actions tab.
 
-1. Run `npm run build`.
-2. Publish the contents of `dist/` to GitHub Pages, for example with the `actions/upload-pages-artifact` and `actions/deploy-pages` actions.
+Set up the deployment one time:
 
-Any static file host works the same way. No server configuration is necessary.
+1. Push the repository to GitHub.
+2. In the repository, open Settings, then Pages. Set Source to "GitHub Actions".
+3. Push to `main`. Each push to `main` deploys the site again.
+
+The build uses a relative base path. Thus the same `dist/` folder works at the domain root and at a repository subpath such as `https://<user>.github.io/pinboard/`. Any other static file host works the same way. No server configuration is necessary.
+
+### Custom domain
+
+This site uses the custom domain `pinboard.sydorets.com`. The file `public/CNAME` holds the domain name, and the build copies it into `dist/`. The setting in the repository is the one that GitHub uses.
+
+1. In Settings, then Pages, set Custom domain to `pinboard.sydorets.com`.
+2. In the Cloudflare DNS settings for `sydorets.com`, add a `CNAME` record with the name `pinboard` and the target `yurasidorets.github.io`.
+3. Set the proxy status of that record to "DNS only" (grey cloud). Keep it like that at least until GitHub issues the certificate.
+4. After GitHub issues the certificate, select "Enforce HTTPS" in Settings, then Pages.
+
+If you fork this repository, delete `public/CNAME` or put your own domain in it.
 
 ## Documentation
 
