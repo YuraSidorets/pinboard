@@ -286,3 +286,116 @@
     0 0 0 2px #fff,
     0 0 0 4px #e3a21a;
 }
+
+/* ------------------------------------------------------- resize handles */
+
+/*
+ * A frame with the selected card's geometry and rotation. Only the handles
+ * take pointer events. Hit areas are screen sized: 14 px edge strips that
+ * straddle the edge (half outside, so most of the card stays draggable) and
+ * 18 px corner squares. Corners show a small grip drawn with ::after.
+ */
+.pb-resize-frame {
+  --pb-edge: calc(14px * var(--pb-inv-zoom, 1));
+  --pb-corner: calc(18px * var(--pb-inv-zoom, 1));
+  --pb-grip: calc(8px * var(--pb-inv-zoom, 1));
+  --pb-grip-line: calc(1.5px * var(--pb-inv-zoom, 1));
+  --pb-ring: var(--selection-ring, #1a73e8);
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.pb-resize-handle {
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pb-resize-handle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  box-sizing: border-box;
+  width: var(--pb-grip);
+  height: var(--pb-grip);
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border: var(--pb-grip-line) solid var(--pb-ring);
+  border-radius: calc(1.5px * var(--pb-inv-zoom, 1));
+  box-shadow: 0 0 0 calc(0.5px * var(--pb-inv-zoom, 1)) rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+.pb-resize-handle--n,
+.pb-resize-handle--s {
+  left: calc(var(--pb-corner) / 2);
+  right: calc(var(--pb-corner) / 2);
+  height: var(--pb-edge);
+}
+
+.pb-resize-handle--n {
+  top: calc(var(--pb-edge) / -2);
+}
+
+.pb-resize-handle--s {
+  bottom: calc(var(--pb-edge) / -2);
+}
+
+.pb-resize-handle--e,
+.pb-resize-handle--w {
+  top: calc(var(--pb-corner) / 2);
+  bottom: calc(var(--pb-corner) / 2);
+  width: var(--pb-edge);
+}
+
+.pb-resize-handle--e {
+  right: calc(var(--pb-edge) / -2);
+}
+
+.pb-resize-handle--w {
+  left: calc(var(--pb-edge) / -2);
+}
+
+/*
+ * Edges show only the resize cursor. A visible grip in the middle of the top
+ * edge would sit under the default fastener, whose hit area wins there.
+ */
+.pb-resize-handle--n::after,
+.pb-resize-handle--s::after,
+.pb-resize-handle--e::after,
+.pb-resize-handle--w::after {
+  content: none;
+}
+
+.pb-resize-handle--nw,
+.pb-resize-handle--ne,
+.pb-resize-handle--se,
+.pb-resize-handle--sw {
+  width: var(--pb-corner);
+  height: var(--pb-corner);
+}
+
+.pb-resize-handle--nw {
+  left: calc(var(--pb-corner) / -2);
+  top: calc(var(--pb-corner) / -2);
+}
+
+.pb-resize-handle--ne {
+  right: calc(var(--pb-corner) / -2);
+  top: calc(var(--pb-corner) / -2);
+}
+
+.pb-resize-handle--se {
+  right: calc(var(--pb-corner) / -2);
+  bottom: calc(var(--pb-corner) / -2);
+}
+
+.pb-resize-handle--sw {
+  left: calc(var(--pb-corner) / -2);
+  bottom: calc(var(--pb-corner) / -2);
+}

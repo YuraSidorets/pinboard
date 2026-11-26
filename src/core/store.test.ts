@@ -221,6 +221,61 @@ describe('drag preview', () => {
   });
 });
 
+describe('resize preview (dragPreview with width/height)', () => {
+  it('keeps the document unchanged until commit, then commits position and size as one entry', () => {
+    resetTestStore(makeTestBoard());
+    const doc = state().document;
+    actions().setDragPreview({ noteId: 'a', x: -10, y: 5, width: 300, height: 200 });
+    actions().setDragPreview({ noteId: 'a', x: -20, y: 5, width: 310, height: 210 });
+    expect(state().document).toBe(doc);
+    expect(state().ui.dragPreview).toEqual({ noteId: 'a', x: -20, y: 5, width: 310, height: 210 });
+    expect(actions().commitDrag().ok).toBe(true);
+    expect(state().ui.dragPreview).toBeNull();
+    expect(state().document.notes[0]).toMatchObject({ x: -20, y: 5, width: 310, height: 210 });
+    expect(state().history.past).toHaveLength(1);
+    actions().undo();
+    expect(state().document.notes[0]).toMatchObject({ x: 0, y: 0, width: 240, height: 160 });
+    actions().redo();
+    expect(state().document.notes[0]).toMatchObject({ width: 310, height: 210 });
+  });
+
+  it('clamps the size to the dimension limits and rejects a non-finite size', () => {
+    resetTestStore(makeTestBoard());
+    actions().setDragPreview({ noteId: 'a', x: 0, y: 0, width: 10, height: 99_999 });
+    expect(state().ui.dragPreview).toEqual({
+      noteId: 'a', x: 0, y: 0, width: LIMITS.minDimension, height: LIMITS.maxDimension,
+    });
+    const before = state().ui.dragPreview;
+    actions().setDragPreview({ noteId: 'a', x: 0, y: 0, width: Number.NaN });
+    expect(state().ui.dragPreview).toBe(before);
+  });
+
+  it('a resize back to the original geometry creates no history entry', () => {
+    resetTestStore(makeTestBoard());
+    actions().setDragPreview({ noteId: 'a', x: 0, y: 0, width: 240, height: 160 });
+    expect(actions().commitDrag().ok).toBe(true);
+    expect(state().history.past).toHaveLength(0);
+    expect(state().ui.dragPreview).toBeNull();
+  });
+
+  it('cancelInteraction, setTool and undo clear the resize preview without committing', () => {
+    resetTestStore(makeTestBoard());
+    actions().updateNote('b', { x: 401 });
+    const cancelers = [
+      () => actions().cancelInteraction(),
+      () => actions().setTool('pan'),
+      () => actions().undo(),
+    ];
+    for (const cancel of cancelers) {
+      actions().setDragPreview({ noteId: 'a', x: 0, y: 0, width: 500, height: 500 });
+      cancel();
+      expect(state().ui.dragPreview).toBeNull();
+      expect(state().document.notes[0]).toMatchObject({ width: 240, height: 160 });
+    }
+    expect(state().history.past).toHaveLength(0);
+  });
+});
+
 describe('T04 connections', () => {
   const twoNotes = (): BoardDocument => ({
     ...makeEmptyBoard(),

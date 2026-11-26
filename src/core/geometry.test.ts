@@ -150,6 +150,17 @@ describe('T02 rotation, fit and drag preview', () => {
     expect(moved).not.toBe(a);
     expect(getPinWorld(moved)).toEqual({ x: 55 + 120, y: -20 + 160 * 0.08 });
   });
+
+  it('getEffectiveNote overlays a resize preview size, so the pin follows the new size', () => {
+    const a = makeTestTextNote({ id: 'a', x: 0, y: 0, width: 240, height: 160 });
+    const resized = getEffectiveNote(a, { noteId: 'a', x: 10, y: 20, width: 300, height: 100 });
+    expect(resized).toMatchObject({ x: 10, y: 20, width: 300, height: 100 });
+    expect(getPinWorld(resized)).toEqual({ x: 10 + 150, y: 20 + 100 * 0.08 });
+    // Same values as the committed note: the original reference.
+    expect(getEffectiveNote(a, { noteId: 'a', x: 0, y: 0, width: 240, height: 160 })).toBe(a);
+    // Only one dimension given: the other comes from the note.
+    expect(getEffectiveNote(a, { noteId: 'a', x: 0, y: 0, width: 200 })).toMatchObject({ width: 200, height: 160 });
+  });
 });
 
 describe('fastener resolution and string curve', () => {
