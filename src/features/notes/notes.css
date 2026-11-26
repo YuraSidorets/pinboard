@@ -262,14 +262,16 @@
   width: 22px;
   height: 22px;
   margin: -11px 0 0 -11px;
+  /* Integration tuning: flat satin face with a distinct bevel ring, so it
+     reads as a disk magnet rather than a glossy pin head. */
   background:
-    radial-gradient(circle at 36% 32%, rgba(255, 255, 255, 0.45) 0, rgba(255, 255, 255, 0) 38%),
-    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 66%, rgba(0, 0, 0, 0.12) 74%, rgba(255, 255, 255, 0.22) 80%, rgba(0, 0, 0, 0.3) 100%),
+    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 62%, rgba(255, 255, 255, 0.28) 66%, rgba(0, 0, 0, 0) 72%, rgba(0, 0, 0, 0.28) 100%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.1) 100%),
     var(--pb-fastener);
   box-shadow:
-    inset 1px 1px 1px rgba(255, 255, 255, 0.35),
-    inset -1px -1px 1.5px rgba(0, 0, 0, 0.3),
-    0 0 0 0.5px rgba(0, 0, 0, 0.3);
+    inset 1px 1px 0.5px rgba(255, 255, 255, 0.4),
+    inset -1px -1px 1px rgba(0, 0, 0, 0.35),
+    0 0 0 0.5px rgba(0, 0, 0, 0.35);
 }
 
 .pb-fastener--magnet .pb-fastener__shadow {

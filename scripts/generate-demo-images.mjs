@@ -66,7 +66,8 @@ const map = png(160, 160, (x, y) => {
   else if (x % 38 < 4 || y % 34 < 4) c = [250, 248, 240];
   else if ((Math.floor(x / 38) + Math.floor(y / 34)) % 3 === 0) c = [206, 218, 190];
   const dx = x - 112, dy = y - 52;
-  if (dx * dx + dy * dy < 30) c = [183, 46, 54];
+  const d2 = dx * dx + dy * dy;
+  if (d2 < 42 && d2 > 14) c = [36, 52, 92]; // hollow ring marker
   const g = (rnd() - 0.5) * 6;
   return c.map((v) => Math.max(0, Math.min(255, Math.round(v + g))));
 });

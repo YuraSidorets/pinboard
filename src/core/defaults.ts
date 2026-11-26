@@ -146,7 +146,7 @@ export function makeDemoBoard(): BoardDocument {
     x: 40,
     y: -300,
     rotationDeg: 3,
-    image: { dataUrl: DEMO_MAP_PNG, mime: 'image/png', alt: 'Hand-drawn street map with a red marker' },
+    image: { dataUrl: DEMO_MAP_PNG, mime: 'image/png', alt: 'Hand-drawn street map with a ring marker' },
     caption: 'Old town route',
     fastener: { kind: 'auto', color: '#2F5D8A' },
   });

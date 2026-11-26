@@ -4,6 +4,7 @@ const port = Number(process.env.PW_PORT ?? 5179);
 
 export default defineConfig({
   testDir: './tests/e2e',
+  testIgnore: '**/*.prod.spec.ts',
   fullyParallel: false,
   workers: 1,
   retries: 0,
