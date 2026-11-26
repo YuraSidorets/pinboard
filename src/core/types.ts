@@ -1,6 +1,6 @@
 /**
  * Shared public model. Normative source: docs/02-architecture-contract.md §3, §5, §7.
- * Changing anything here is a contract change and needs coordinator approval.
+ * Keep this file and the architecture document in step.
  */
 import type { ReactNode } from 'react';
 
@@ -90,7 +90,7 @@ export interface UIState {
   pointerWorld: Vec2 | null;
   /**
    * Transient move or resize preview. A move sets x/y only. A direct resize
-   * also sets width/height (approved P1 extension, see docs/06-foundation-notes.md).
+   * also sets width/height (used by direct resize handles).
    */
   dragPreview: { noteId: NoteId; x: number; y: number; width?: number; height?: number } | null;
   editingNoteId: NoteId | null;

@@ -1,5 +1,5 @@
 /**
- * Test fixtures for feature agents. Import from "@/core/testing" in tests only.
+ * Test fixtures for feature tests. Import from "@/core/testing" in tests only.
  */
 import { useMemo } from 'react';
 import type { ReactNode } from 'react';

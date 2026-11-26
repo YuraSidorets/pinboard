@@ -1,8 +1,33 @@
+# Dependencies and build output
 node_modules/
 dist/
 coverage/
-test-results/
-playwright-report/
-*.log
 .vite/
 .vitest/
+
+# Test output (evidence/ holds local screenshots and timings from the e2e suite)
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+evidence/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment files
+.env
+.env.*
+
+# Editors and OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Local AI-tool configuration
+.claude/
+CLAUDE.md

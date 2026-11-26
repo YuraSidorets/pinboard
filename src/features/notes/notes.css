@@ -1,5 +1,5 @@
 /*
- * Notes and fasteners (agent 02). All sizes are world px: the viewport scales
+ * Notes and fasteners. All sizes are world px: the viewport scales
  * the layers. Light comes from the top left, so shadows fall down and right.
  * Material effects are CSS only: no textures, no canvas, no animation loop.
  */
@@ -262,7 +262,7 @@
   width: 22px;
   height: 22px;
   margin: -11px 0 0 -11px;
-  /* Integration tuning: flat satin face with a distinct bevel ring, so it
+  /* Flat satin face with a distinct bevel ring, so it
      reads as a disk magnet rather than a glossy pin head. */
   background:
     radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 62%, rgba(255, 255, 255, 0.28) 66%, rgba(0, 0, 0, 0) 72%, rgba(0, 0, 0, 0.28) 100%),

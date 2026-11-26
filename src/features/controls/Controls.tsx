@@ -1,5 +1,5 @@
 /**
- * Floating board controls (agent 05): board menu and name, toolbar, zoom,
+ * Floating board controls: board menu and name, toolbar, zoom,
  * save status, inspector panels, confirmations, empty-state hint and global
  * shortcuts. Rendered in the viewport's untransformed chrome layer.
  */
