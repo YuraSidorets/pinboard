@@ -1,0 +1,45 @@
+/* Board viewport. The root clips the scene; layers are pointer-transparent. */
+.pb-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  /* The viewport handles pan and zoom itself; no browser panning or pinch on the board. */
+  touch-action: none;
+  overscroll-behavior: contain;
+  cursor: default;
+}
+
+.pb-viewport__layer,
+.pb-viewport__world {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Notes and fasteners share one world transform. Content outside the nominal box stays visible. */
+.pb-viewport__world {
+  transform-origin: 0 0;
+  overflow: visible;
+}
+
+/* Cursor feedback. Plain grab never overrides UI; grabbing applies while a pan holds capture. */
+.pb-viewport[data-cursor='crosshair'] {
+  cursor: crosshair;
+}
+
+.pb-viewport[data-cursor='grab'],
+.pb-viewport[data-cursor='grab'] [data-board-interactive] {
+  cursor: grab !important;
+}
+
+.pb-viewport[data-cursor='grabbing'],
+.pb-viewport[data-cursor='grabbing'] * {
+  cursor: grabbing !important;
+}
+
+/* No accidental text selection while pressing or panning. */
+.pb-viewport[data-gesture='pressing'],
+.pb-viewport[data-gesture='panning'] {
+  -webkit-user-select: none;
+  user-select: none;
+}
