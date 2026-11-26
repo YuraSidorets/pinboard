@@ -1,0 +1,90 @@
+.app-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.chrome-button {
+  padding: 6px 12px;
+  border: 1px solid var(--chrome-border);
+  border-radius: var(--chrome-radius-small);
+  background: var(--chrome-bg-solid);
+  cursor: pointer;
+}
+.chrome-button:hover {
+  background: #f0efeb;
+}
+
+.app-gate {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 440px;
+  padding: 20px 24px;
+  border-radius: var(--chrome-radius);
+  background: var(--chrome-bg-solid);
+  box-shadow: var(--chrome-shadow);
+}
+.app-gate__title {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+.app-gate__message {
+  margin: 0;
+  color: var(--chrome-fg-muted);
+}
+.app-gate__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.toast-host {
+  position: absolute;
+  bottom: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  pointer-events: none;
+  z-index: 50;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 480px;
+  padding: 8px 8px 8px 14px;
+  border-radius: var(--chrome-radius-small);
+  background: #2a2926;
+  color: #f7f6f2;
+  box-shadow: var(--chrome-shadow);
+  pointer-events: auto;
+}
+.toast--error {
+  background: #7d1f27;
+}
+.toast__close {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.dev-stub-label {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #fff3c4;
+  color: #5a4600;
+  font-size: 12px;
+}

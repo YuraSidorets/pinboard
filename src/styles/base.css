@@ -1,0 +1,80 @@
+/* Base styles: reset, full-height root, neutral chrome tokens, focus. No feature styling. */
+:root {
+  --chrome-bg: rgba(250, 250, 248, 0.96);
+  --chrome-bg-solid: #fafaf8;
+  --chrome-fg: #1f1f1d;
+  --chrome-fg-muted: #5c5b57;
+  --chrome-border: rgba(0, 0, 0, 0.12);
+  --chrome-hover: rgba(0, 0, 0, 0.06);
+  --chrome-active: rgba(0, 0, 0, 0.12);
+  --chrome-accent: #2f5d8a;
+  --chrome-danger: #a32630;
+  --chrome-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 6px 18px rgba(0, 0, 0, 0.14);
+  --chrome-radius: 10px;
+  --chrome-radius-small: 6px;
+  --focus-ring: #1a73e8;
+  --selection-ring: #1a73e8;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-note: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-hand: "Segoe Print", "Bradley Hand", "Comic Sans MS", "Chalkboard SE", cursive;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow: hidden;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--chrome-fg);
+  background: #3b352e;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
